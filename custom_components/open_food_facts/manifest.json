@@ -1,6 +1,9 @@
 {
   "domain": "open_food_facts",
   "name": "Open Food Facts",
+  "categories": [
+    "productivity_information.shopping_groceries"
+  ],
   "codeowners": [
     "@pantherale0"
   ],
