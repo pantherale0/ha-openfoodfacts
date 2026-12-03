@@ -6,7 +6,7 @@ import pytest
 import requests
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.open_food_facts import async_setup
 from custom_components.open_food_facts.const import (

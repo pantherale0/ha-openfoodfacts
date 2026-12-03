@@ -1,4 +1,13 @@
 [tool.pytest.ini_options]
-testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["custom_components.open_food_facts"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

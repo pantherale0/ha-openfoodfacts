@@ -35,25 +35,21 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     ignore:
-      # homeassistant is a transitive dependency pulled in by pytest-homeassistant-custom-component.
-      # Its version must stay in sync with the "homeassistant" key in hacs.json — update that manually
-      # when bumping pytest-homeassistant-custom-component manually.
+      # pytest-homeassistant pins its matching Home Assistant release; update both pins together.
       - dependency-name: "homeassistant"
-      # pytest-homeassistant-custom-component releases track Home Assistant closely.
-      # Keep this pinned and bump it manually together with hacs.json "homeassistant".
-      - dependency-name: "pytest-homeassistant-custom-component"
+      - dependency-name: "pytest-homeassistant"
     # Let patch releases settle 3 days, minor releases 7 days before opening a PR
     cooldown:
       semver-patch-days: 3
       semver-minor-days: 7
     groups:
       # Bundle all minor/patch Python dep updates into a single PR; major updates stay separate.
-      # pytest-homeassistant-custom-component is intentionally excluded and ignored above,
-      # because it is updated manually together with hacs.json "homeassistant".
+      # pytest-homeassistant is intentionally excluded and ignored above because its version
+      # must stay synchronized with the Home Assistant pin in requirements_dev.txt.
       python-dependencies:
         applies-to: version-updates
         update-types:
           - minor
           - patch
         exclude-patterns:
-          - "pytest-homeassistant-custom-component"
+          - "pytest-homeassistant"
